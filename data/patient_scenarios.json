@@ -430,7 +430,7 @@
         ]
       }
     ],
-    "resource_constraint": "Only 1 ICU bed available — prioritize accordingly"
+    "resource_constraint": "Only 1 ICU bed available - prioritize accordingly"
   },
   {
     "scenario_id": "hard_002",
@@ -535,7 +535,7 @@
         ]
       }
     ],
-    "resource_constraint": "Only 1 ICU bed available — prioritize accordingly"
+    "resource_constraint": "Only 1 ICU bed available - prioritize accordingly"
   },
   {
     "scenario_id": "hard_003",
@@ -641,6 +641,6 @@
         ]
       }
     ],
-    "resource_constraint": "Only 1 ICU bed available — prioritize accordingly"
+    "resource_constraint": "Only 1 ICU bed available - prioritize accordingly"
   }
 ]
