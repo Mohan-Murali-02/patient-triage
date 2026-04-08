@@ -29,7 +29,7 @@ MODEL_NAME = os.getenv("MODEL_NAME", "Qwen/Qwen2.5-72B-Instruct")
 # The evaluator may inject OPENAI_API_KEY or HF_TOKEN
 API_KEY = os.getenv("OPENAI_API_KEY") or os.getenv("HF_TOKEN") or "no-key"
 
-ENV_BASE_URL = "http://localhost:8000"
+ENV_BASE_URL = "http://localhost:7860"
 
 # ---------------------------------------------------------------------------
 # Standard OpenAI Client

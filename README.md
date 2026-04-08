@@ -127,10 +127,10 @@ In hard scenarios, an agent must correctly allocate the **single ICU bed** based
 docker build -t patient-triage .
 
 # Run the container
-docker run -p 8000:8000 patient-triage
+docker run -p 7860:7860 patient-triage
 ```
 
-The server will be available at `http://localhost:8000`.
+The server will be available at `http://localhost:7860`.
 
 ### Local Development
 
@@ -143,7 +143,7 @@ uv pip install --system -e .
 pip install -e .
 
 # Start the server
-uvicorn server.main:app --host 0.0.0.0 --port 8000
+uvicorn server.app:app --host 0.0.0.0 --port 7860
 ```
 
 ---

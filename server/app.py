@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-
+from typing import Optional
 from server.models import ResetResult, StepResult, TriageAction
 from server.patient_triage_environment import PatientTriageEnv
 
@@ -47,9 +47,10 @@ class ResetRequest(BaseModel):
 
 
 @app.post("/reset")
-async def reset(body: ResetRequest) -> ResetResult:
+async def reset(body: Optional[ResetRequest] = None) -> ResetResult:
     """Reset the environment with a new scenario."""
-    result = env.reset(task=body.task)
+    task = body.task if body else "easy"
+    result = env.reset(task=task)
     return result
 
 
@@ -79,7 +80,9 @@ async def health() -> dict:
 
 def main():
     """Main entry point for starting the server."""
-    uvicorn.run("server.app:app", host="0.0.0.0", port=8000)
+    import os
+    port = int(os.getenv("PORT", 7860))
+    uvicorn.run("server.app:app", host="0.0.0.0", port=port)
 
 if __name__ == "__main__":
     main()
